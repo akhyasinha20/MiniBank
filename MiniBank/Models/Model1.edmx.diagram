@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="41fdd9c1a37549c997d0e138f9cd388d" Name="Diagram1">
+        <EntityTypeShape EntityType="MiniBankModel.Account" Width="1.5" PointX="0.75" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniBankModel.Customer" Width="1.5" PointX="0.75" PointY="1.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniBankModel.Department" Width="1.5" PointX="5.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniBankModel.Employee" Width="1.5" PointX="8" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniBankModel.FD_Account" Width="1.5" PointX="3" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniBankModel.LoanAccount" Width="1.5" PointX="6" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniBankModel.LoanTransaction" Width="1.5" PointX="8.25" PointY="6.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniBankModel.Savings_Account" Width="1.5" PointX="3" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniBankModel.SavingsTransaction" Width="1.5" PointX="3" PointY="16" IsExpanded="true" />
+        <EntityTypeShape EntityType="MiniBankModel.UserRegister" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="true" />
+        <AssociationConnector Association="MiniBankModel.FK__FD_Accoun__FD_Ac__6E01572D" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniBankModel.FK__LoanAccou__LN_Ac__75A278F5" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniBankModel.FK__Savings_A__SB_Ac__693CA210" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniBankModel.FK__SavingsTr__Accou__7D439ABD" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniBankModel.FK__FD_Accoun__Custo__6EF57B66" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniBankModel.FK__LoanAccou__Custo__76969D2E" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniBankModel.FK__Savings_A__Custo__6A30C649" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniBankModel.FK__Employee__Depart__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="MiniBankModel.FK__LoanTrans__LN_Ac__02FC7413" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,33 @@
+﻿
+
+@model MiniBank.Models.UserRegister
+@{
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+    ViewBag.Title = "Signup";
+}
+
+<div class="text-center mb-4">
+    <h2>Create a MiniBank Account</h2>
+    <p class="text-muted">Register as a Manager, Employee, or Customer</p>
+</div>
+
+@using (Html.BeginForm())
+{
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Username, new { @class = "form-label" })
+        @Html.TextBoxFor(m => m.Username, new { @class = "form-control", placeholder = "Enter your username" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Password, new { @class = "form-label" })
+        @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Enter password" })
+    </div>
+
+    <div class="mb-3">
+        @Html.LabelFor(m => m.Role, new { @class = "form-label" })
+        @Html.DropDownListFor(m => m.Role, new SelectList(new[] { "Manager", "Employee", "Customer" }),
+                              "Select Role", new { @class = "form-select" })
+    </div>
+
+    <input type="submit" value="Register" class="btn btn-success w-100" />
+}

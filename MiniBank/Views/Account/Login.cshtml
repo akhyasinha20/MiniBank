@@ -1,0 +1,28 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+    ViewBag.Title = "Login";
+}
+
+<div class="text-center mb-4">
+    <h2>Login to MiniBank</h2>
+    <p class="text-muted">Welcome back! Please enter your credentials.</p>
+</div>
+
+<form method="post" class="mx-auto">
+    <div class="mb-3">
+        <label class="form-label">Username or Email</label>
+        <input type="text" name="Username" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="Password" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Login</button>
+    <p class="text-danger mt-3">@ViewBag.Error</p>
+</form>
+
+<p class="text-center mt-3">
+    Don’t have an account? <a href="/Account/Signup">Create one</a>
+</p>
