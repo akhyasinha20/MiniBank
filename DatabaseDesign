@@ -1,0 +1,93 @@
+create Database MiniBank;
+use MiniBank;
+CREATE TABLE Department (
+    DepartmentID INT IDENTITY(1,1) PRIMARY KEY,
+    DepartmentCode AS ('DEPT' + RIGHT('000000' + CAST(DepartmentID AS VARCHAR(6)),6)) PERSISTED,
+    DepartmentName NVARCHAR(50) UNIQUE NOT NULL CHECK (LEN(DepartmentName) > 0)
+);
+
+select * from Department
+
+CREATE TABLE Employee (
+    EmployeeID INT IDENTITY(1,1) PRIMARY KEY,
+    EmployeeCode AS ('EMP' + RIGHT('00000' + CAST(EmployeeID AS VARCHAR(5)),5)) PERSISTED,
+    EmployeeName NVARCHAR(100) NOT NULL CHECK (LEN(EmployeeName) >= 3),
+    DepartmentID INT NOT NULL FOREIGN KEY REFERENCES Department(DepartmentID),
+    Password NVARCHAR(255) NOT NULL CHECK (LEN(Password) >= 6),
+    PANNumber CHAR(8) UNIQUE CHECK (PANNumber LIKE '[A-Z]{4}[0-9]{4}'),
+    EmpPhoneNumber CHAR(10) NOT NULL CHECK (EmpPhoneNumber LIKE '[0-9]{10}'),
+    EmpAddress NVARCHAR(100) NOT NULL CHECK (LEN(EmpAddress) > 5),
+    EmployeeType CHAR(1) NOT NULL CHECK (EmployeeType IN ('M','S','L','F')) 
+	)
+
+	CREATE TABLE Customer (
+    CustomerID INT IDENTITY(1,1) PRIMARY KEY,
+    CustomerCode AS ('MLA' + RIGHT('00000' + CAST(CustomerID AS VARCHAR(5)),5)) PERSISTED,
+    CustomerName NVARCHAR(100) NOT NULL CHECK (LEN(CustomerName) >= 3),
+    DOB DATE NOT NULL CHECK (DATEDIFF(YEAR, DOB, GETDATE()) >= 18),
+    Password NVARCHAR(255) NOT NULL CHECK (LEN(Password) >= 6),
+    CustPhoneNumber CHAR(10) NOT NULL CHECK (CustPhoneNumber LIKE '[0-9]{10}'),
+    CustAddress NVARCHAR(100) NOT NULL CHECK (LEN(CustAddress) > 5),
+    PANNumber CHAR(8) UNIQUE CHECK (PANNumber LIKE '[A-Z]{4}[0-9]{4}')
+);
+CREATE TABLE UserRegister (
+    UserID INT IDENTITY(1,1) PRIMARY KEY,
+    Username NVARCHAR(50) UNIQUE NOT NULL CHECK (Username LIKE '%@%.%' OR LEN(Username) >= 4),
+    Password NVARCHAR(255) NOT NULL CHECK (LEN(Password) >= 6),
+    Role NVARCHAR(20) NOT NULL CHECK (Role IN ('Manager', 'Employee', 'Customer')),
+    RefID INT NULL,  
+    CreatedAt DATETIME DEFAULT GETDATE()
+);
+CREATE TABLE Account (
+    AccountID INT IDENTITY(1,1) PRIMARY KEY,
+    AccountType CHAR(2) NOT NULL CHECK (AccountType IN ('SB','FD','LN')),
+    AccountCode AS (
+        CASE 
+            WHEN AccountType = 'SB' THEN 'SB' 
+            WHEN AccountType = 'FD' THEN 'FD' 
+            WHEN AccountType = 'LN' THEN 'LN' 
+        END + RIGHT('00000' + CAST(AccountID AS VARCHAR(5)),5)
+    ) PERSISTED
+);
+
+CREATE TABLE Savings_Account (
+    SB_AccountID INT PRIMARY KEY FOREIGN KEY REFERENCES Account(AccountID),
+    CustomerID INT NOT NULL FOREIGN KEY REFERENCES Customer(CustomerID),
+    Balance DECIMAL(12,2) NOT NULL CHECK (Balance >= 1000)
+);
+
+CREATE TABLE FD_Account (
+    FD_AccountID INT PRIMARY KEY FOREIGN KEY REFERENCES Account(AccountID),
+    CustomerID INT NOT NULL FOREIGN KEY REFERENCES Customer(CustomerID),
+    StartDate DATE NOT NULL CHECK (StartDate <= GETDATE()),
+    EndDate DATE NOT NULL,
+    ROI DECIMAL(5,2) NOT NULL CHECK (ROI BETWEEN 3.00 AND 10.00),
+    Amount DECIMAL(12,2) NOT NULL CHECK (Amount >= 1000),
+    CONSTRAINT CHK_FD_EndDate CHECK (EndDate > StartDate) );
+
+CREATE TABLE LoanAccount (
+    LN_AccountID INT PRIMARY KEY FOREIGN KEY REFERENCES Account(AccountID),
+    CustomerID INT NOT NULL FOREIGN KEY REFERENCES Customer(CustomerID),
+    LoanAmount DECIMAL(12,2) NOT NULL CHECK (LoanAmount > 0),
+    StartDate DATE NOT NULL,
+    Tenure INT NOT NULL CHECK (Tenure BETWEEN 6 AND 240),
+    EMI DECIMAL(12,2) NOT NULL CHECK (EMI > 0),
+    LN_ROI DECIMAL(5,2) NOT NULL CHECK (LN_ROI BETWEEN 3.00 AND 15.00)
+);
+CREATE TABLE SavingsTransaction (
+    TransactionID INT IDENTITY(1,1) PRIMARY KEY,
+    TransactionCode AS ('ST' + RIGHT('00000' + CAST(TransactionID AS VARCHAR(5)),5)) PERSISTED,
+    AccountID INT NOT NULL FOREIGN KEY REFERENCES Account(AccountID),
+    TransactionType NVARCHAR(20) NOT NULL CHECK (TransactionType IN ('Deposit','Withdraw')),
+    Amount DECIMAL(12,2) NOT NULL CHECK (Amount >= 100),
+    TransactionDate DATETIME NOT NULL DEFAULT GETDATE()
+);
+CREATE TABLE LoanTransaction (
+    TransactionID INT IDENTITY(1,1) PRIMARY KEY,
+    TransactionCode AS ('LT' + RIGHT('00000' + CAST(TransactionID AS VARCHAR(5)),5)) PERSISTED,
+    LN_AccountID INT NOT NULL FOREIGN KEY REFERENCES LoanAccount(LN_AccountID),
+    EMIDate DATE NOT NULL,
+    ActualPaymentDate DATE,
+    AmountOutstanding DECIMAL(12,2) NOT NULL CHECK (AmountOutstanding >= 0)
+);
+Select * from UserRegister
